@@ -1,6 +1,6 @@
 #!/bin/bash
 
-export ROBOT_WORKSPACE=~/ros/ws/atom_ws
+export ROBOT_WORKSPACE=/home/robert/ws/sim/atom
 export ROBOT_FOLDER=${ROBOT_WORKSPACE}/src/nano_atom
 
 SESSION_NAME="nano_atom"
@@ -58,24 +58,29 @@ echo "USE SIM = $ROBOT_USE_SIM"
 
 echo "RUN LOCALIZATION = $ROBOT_RUN_LOCALIZATION"
 echo "RUN NAVIGATION = $ROBOT_RUN_NAVIGATION"
+echo "RUN COMMUNICATIONS = $ROBOT_RUN_COMMUNICATIONS"
 
 
-run_tmux "base" "mon2 launch nano_atom_base base.launch.py"
+run_tmux "base" "mon2 launch --session base nano_atom_base base.launch.py"
 
 if $ROBOT_RUN_DEVICES && ! $ROBOT_USE_SIM;
 then
-  run_tmux "devices" "mon2 launch nano_atom_devices devices.launch.py" true
+  run_tmux "devices" "mon2 launch --session devices nano_atom_devices devices.launch.py" true
 fi
 
 if $ROBOT_RUN_LOCALIZATION
 then
-  run_tmux "localization" "mon2 launch nano_atom_localization localization.launch.py" true
+  run_tmux "localization" "mon2 launch --session localization nano_atom_localization localization.launch.py" true
 fi
 
 if $ROBOT_RUN_NAVIGATION 
 then
-  run_tmux "navigation" "mon2 launch nano_atom_navigation navigation.launch.py" true
+  run_tmux "navigation" "mon2 launch --session navigation nano_atom_navigation navigation.launch.py" true
 fi
 
+if $ROBOT_RUN_COMMUNICATIONS
+then
+  run_tmux "communications" "mon2 launch --session communications nano_atom_communications communications.launch.py" true
+fi
 
 tmux attach -t $SESSION_NAME
