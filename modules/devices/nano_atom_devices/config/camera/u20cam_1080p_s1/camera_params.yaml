@@ -1,0 +1,30 @@
+/**:
+  ros__parameters:
+    video_device: "$(var camera_uri)"
+    framerate: 30.0
+    io_method: "mmap"
+    frame_id: "$(var robot_prefix)$(var camera_id)_color_optical_link"
+
+    pixel_format: "mjpeg2rgb"
+    av_device_format: "YUV422P"
+
+    image_width: 640
+    image_height: 480
+
+    camera_name: "$(var camera_id)"
+    camera_info_url: "$(var camera_info)"
+
+    brightness: 0
+    contrast: 32
+    saturation: 80
+    sharpness: 3
+    gain: 0
+
+    auto_white_balance: false
+    white_balance: 4600
+
+    autoexposure: false
+    exposure: 100
+
+    autofocus: false
+    focus: -1
