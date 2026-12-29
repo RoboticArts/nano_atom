@@ -28,6 +28,7 @@ def generate_launch_description():
     camera_model = LaunchConfiguration("camera_model")
     camera_id = LaunchConfiguration("camera_id")
     camera_uri = LaunchConfiguration("camera_uri")
+    camera_info = LaunchConfiguration("camera_info")
 
     robot_prefix = PythonExpression(["'", robot_id, "/'"])
 
@@ -44,6 +45,7 @@ def generate_launch_description():
             'use_sim': use_sim,
             'camera_id': camera_id,
             'camera_uri': camera_uri,
+            'camera_info': camera_info,
         }.items()
     )
 
