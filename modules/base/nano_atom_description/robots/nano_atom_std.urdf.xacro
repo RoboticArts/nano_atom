@@ -32,14 +32,14 @@
   <xacro:include filename="$(find nano_atom_description)/urdf/wheels/caster_wheel.urdf.xacro" />
 
   <!-- Import nano_atom accessories: kinect support accessory -->
-  <xacro:include filename="$(find nano_atom_description)/urdf/accessories/ov5647_support.urdf.xacro" />
+  <xacro:include filename="$(find nano_atom_description)/urdf/accessories/u20cam_1080p_s1_support.urdf.xacro" />
 
 
   <!-- Import nano_atom sensors: ydlidar x2 -->
   <xacro:include filename="$(find nano_atom_description)/urdf/devices/ydlidar_x2.urdf.xacro" />
 
   <!-- Import nano_atom sensors: ov5647 camera -->
-  <xacro:include filename="$(find nano_atom_description)/urdf/devices/ov5647.urdf.xacro" />
+  <xacro:include filename="$(find nano_atom_description)/urdf/devices/u20cam_1080p_s1.urdf.xacro" />
 
   <!-- Import nano_atom sensors: imu sensor -->
   <xacro:include filename="$(find nano_atom_description)/urdf/devices/imu.urdf.xacro" />
@@ -138,15 +138,15 @@
   <!-- Front Camera -->
   <xacro:if value="$(arg use_front_camera)">
 
-    <!-- ov5647 support -->
-    <xacro:ov5647_support prefix="$(arg prefix)support_camera_" parent ="$(arg base_frame)">
+    <!-- u20cam_1080p_s1 support -->
+    <xacro:u20cam_1080p_s1_support prefix="$(arg prefix)support_camera_" parent ="$(arg base_frame)">
       <origin xyz="0.064 0 0.0815" rpy="0 0 0"/>
-    </xacro:ov5647_support>
+    </xacro:u20cam_1080p_s1_support>
 
-    <!-- ov5647 camera -->
-    <xacro:sensor_ov5647 prefix="$(arg prefix)front_camera_" parent ="$(arg prefix)support_camera_link" prefix_topic="front_camera" use_sim="$(arg use_sim)" >
+    <!-- u20cam_1080p_s1 camera -->
+    <xacro:sensor_u20cam_1080p_s1 prefix="$(arg prefix)front_camera_" parent ="$(arg prefix)support_camera_link" prefix_topic="front_camera" use_sim="$(arg use_sim)" >
       <origin xyz="0.002 0 -0.017" rpy="0 0 0"/>
-    </xacro:sensor_ov5647>
+    </xacro:sensor_u20cam_1080p_s1>
 
   </xacro:if>
   
