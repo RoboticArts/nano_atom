@@ -1,6 +1,6 @@
 #!/bin/bash
 
-export ROBOT_WORKSPACE=/home/robert/ws/sim/atom
+export ROBOT_WORKSPACE=~/ros/ws/atom_ws
 export ROBOT_FOLDER=${ROBOT_WORKSPACE}/src/nano_atom
 
 SESSION_NAME="nano_atom"
