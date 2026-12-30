@@ -35,7 +35,7 @@ def generate_launch_description():
     controller_config = ParameterFile(
         PathJoinSubstitution([
             FindPackageShare("nano_atom_navigation"),
-            'config/controller_server.yaml'
+            'config/goal/controller_server.yaml'
         ]),
         allow_substs=True,
     )
@@ -43,7 +43,7 @@ def generate_launch_description():
     planner_config = ParameterFile(
         PathJoinSubstitution([
             FindPackageShare("nano_atom_navigation"),
-            'config/planner_server.yaml'
+            'config/goal/planner_server.yaml'
         ]),
         allow_substs=True,
     )
@@ -53,7 +53,7 @@ def generate_launch_description():
     behavior_config = ParameterFile(
         PathJoinSubstitution([
             FindPackageShare("nano_atom_navigation"),
-            'config/behavior_server.yaml'
+            'config/goal/behavior_server.yaml'
         ]),
         allow_substs=True,
     )
@@ -61,7 +61,7 @@ def generate_launch_description():
     smoother_config = ParameterFile(
         PathJoinSubstitution([
             FindPackageShare("nano_atom_navigation"),
-            'config/smoother_server.yaml'
+            'config/goal/smoother_server.yaml'
         ]),
         allow_substs=True,
     )
@@ -71,19 +71,19 @@ def generate_launch_description():
     bt_navigator_config = ParameterFile(
         PathJoinSubstitution([
             FindPackageShare("nano_atom_navigation"),
-            'config/bt_navigator.yaml'
+            'config/goal/bt_navigator.yaml'
         ]),
         allow_substs=True,
     )
 
     bt_navigator_pose_xml = PathJoinSubstitution([
         FindPackageShare('nano_atom_navigation'),
-        'config/behavior_trees/navigate_to_pose.xml'
+        'config/goal/behavior_trees/navigate_to_pose.xml'
     ])
 
     bt_navigator_poses_xml = PathJoinSubstitution([
         FindPackageShare('nano_atom_navigation'),
-        'config/behavior_trees/navigate_through_poses.xml'
+        'config/goal/behavior_trees/navigate_through_poses.xml'
     ])
 
     # Nav2 core nodes
