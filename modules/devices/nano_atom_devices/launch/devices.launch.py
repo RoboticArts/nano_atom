@@ -53,7 +53,7 @@ def generate_launch_description():
         DeclareLaunchArgument(
             "laser_model",
             default_value=EnvironmentVariable(
-                "ROBOT_DEVICES_LASER_MODEL", 
+                "ROBOT_DEVICES_LASER_MODEL",
                 default_value=""
             ),
             description="Laser model name"
@@ -137,6 +137,17 @@ def generate_launch_description():
         )
     )
 
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "camera_info",
+            default_value=EnvironmentVariable(
+                "ROBOT_DEVICES_CAMERA_INFO", 
+                default_value=""
+            ),
+            description="Camera info path"
+        )
+    )
+
     robot_id = LaunchConfiguration("robot_id")
     use_sim = LaunchConfiguration("use_sim")
     laser_model = LaunchConfiguration("laser_model")
@@ -147,6 +158,7 @@ def generate_launch_description():
     camera_model = LaunchConfiguration("camera_model")
     camera_id = LaunchConfiguration("camera_id")
     camera_uri = LaunchConfiguration("camera_uri")
+    camera_info = LaunchConfiguration("camera_info")
 
     robot_prefix = PythonExpression(["'", robot_id, "/'"])
 
@@ -181,6 +193,7 @@ def generate_launch_description():
             'camera_model': camera_model,
             'camera_id': camera_id,
             'camera_uri': camera_uri,
+            'camera_info': camera_info,
         }.items()
     )
 

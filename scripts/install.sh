@@ -20,6 +20,11 @@ sudo tee /etc/udev/rules.d/51-ydlidar-laser.rules > /dev/null << 'EOF'
 SUBSYSTEM=="tty" ATTRS{idVendor}=="10c4" ATTRS{idProduct}=="ea60", MODE:="0777" SYMLINK+="ttyUSB_LASER"
 EOF
 
+# Innomaker Camera
+sudo tee /etc/udev/rules.d/51-innomaker-camera.rules > /dev/null << 'EOF'
+SUBSYSTEM=="video4linux", KERNEL=="video[0-9]*", ATTRS{manufacturer}=="Innomaker", ATTR{index}=="0", SYMLINK+="video_innomaker"
+EOF
+
 # Nano Atom driver
 sudo tee /etc/udev/rules.d/52-nano-atom-driver.rules > /dev/null << 'EOF'
 # Raspberry Pi UART for Nano Atom based driver
