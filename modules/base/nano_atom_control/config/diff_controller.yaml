@@ -25,9 +25,9 @@
       wheel_separation: 0.0898
       wheel_radius: 0.021
 
-      wheel_separation_multiplier: 1.18
-      left_wheel_radius_multiplier: 1.0
-      right_wheel_radius_multiplier: 1.0
+      wheel_separation_multiplier: $(var angular_scale)
+      left_wheel_radius_multiplier: $(var linear_scale)
+      right_wheel_radius_multiplier: $(var linear_scale)
 
       publish_rate: 50.0
       # TF prefixes are handled by controller_manager or gz_ros2_control namespace
