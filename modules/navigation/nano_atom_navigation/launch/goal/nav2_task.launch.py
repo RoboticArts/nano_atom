@@ -95,7 +95,7 @@ def generate_launch_description():
         output='screen',
         parameters=[controller_config, {'use_sim_time': use_sim}],
         remappings=[
-            ('cmd_vel', 'robot_base_controller/cmd_vel'),
+            ('cmd_vel', 'navigation/goal/cmd_vel'),
             ('odom', 'robot_base_controller/odom'),
         ]
     )
@@ -117,7 +117,7 @@ def generate_launch_description():
         output='screen',
         parameters=[behavior_config, {'use_sim_time': use_sim}],
         remappings=[
-            ('cmd_vel', 'robot_base_controller/cmd_vel')
+            ('cmd_vel', 'navigation/goal/cmd_vel')
         ] 
     )
 
