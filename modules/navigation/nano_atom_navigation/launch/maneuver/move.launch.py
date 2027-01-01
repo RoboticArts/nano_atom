@@ -43,7 +43,7 @@ def generate_launch_description():
         name="motion_primitives",
         parameters=[motion_primitives_config, {'use_sim_time': use_sim}],
         remappings=[
-            ('cmd_vel', 'robot_base_controller/cmd_vel'),
+            ('cmd_vel', 'navigation/maneuver/cmd_vel'),
             ('odom', 'robot_base_controller/odom'),
         ]
     )
