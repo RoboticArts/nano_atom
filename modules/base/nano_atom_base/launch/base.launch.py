@@ -56,7 +56,7 @@ def generate_launch_description():
             "kinematics",
             default_value=EnvironmentVariable(
                 "ROBOT_BASE_KINEMATICS",
-                default_value="1.18"
+                default_value="diff"
             ),
             description="Kinematics type"
         )
