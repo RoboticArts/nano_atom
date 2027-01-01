@@ -21,6 +21,7 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.substitutions import FindPackageShare
 from launch.substitutions import PathJoinSubstitution
 from launch.actions import GroupAction
+from launch_ros.parameter_descriptions import ParameterFile
 
 def generate_launch_description():
 
@@ -28,27 +29,29 @@ def generate_launch_description():
     robot_prefix = LaunchConfiguration("robot_prefix")
     use_sim = LaunchConfiguration("use_sim")
 
-    motion_primitives_config = PathJoinSubstitution([
-        FindPackageShare('nano_atom_navigation'),
-        'config/maneuver/motion_primitives.yaml'
-    ])
+    motion_primitives_config = ParameterFile(
+        PathJoinSubstitution([
+            FindPackageShare("nano_atom_navigation"),
+            'config/maneuver/motion_primitives.yaml'
+        ]),
+        allow_substs=True,
+    )
 
     motion_primitives = Node(
         package="motion_primitives",
         executable="motion_primitives",
         name="motion_primitives",
-        parameters=[
-            motion_primitives_config,
-            {
-                'use_sim_time': use_sim
-            }
-        ],
+        parameters=[motion_primitives_config, {'use_sim_time': use_sim}],
+        remappings=[
+            ('cmd_vel', 'robot_base_controller/cmd_vel'),
+            ('odom', 'robot_base_controller/odom'),
+        ]
     )
 
-    lifecycle_manager_maneuver = Node(
+    lifecycle_manager_motion_primitives = Node(
         package='nav2_lifecycle_manager',
         executable='lifecycle_manager',
-        name='lifecycle_manager_maneuver',
+        name='lifecycle_manager_motion_primitives',
         output='screen',
         parameters=[
             {
@@ -62,7 +65,7 @@ def generate_launch_description():
 
     group = GroupAction([
         motion_primitives,
-        lifecycle_manager_maneuver
+        lifecycle_manager_motion_primitives
     ])
 
     return LaunchDescription([group])

@@ -1,12 +1,14 @@
 /**:
   motion_primitives:
     ros__parameters:
-      cmd_vel: robot_base_controller/cmd_vel
-      odom: robot_base_controller/odom
       update_rate: 20.0
-      xy_goal_tolerance: 0.001
-      yaw_goal_tolerance: 0.01
+      min_linear_speed: 0.04
+      max_linear_speed: 0.1
+      min_angular_speed: 0.5
+      max_angular_speed: 0.8
+      xy_goal_tolerance: 0.005
+      yaw_goal_tolerance: 0.05
       pid:
-        kp: 1.0
-        ki: 0.0
+        kp: 0.8
+        ki: 0.1
         kd: 0.0
