@@ -34,7 +34,7 @@ def generate_launch_description():
     waypoint_config = ParameterFile(
         PathJoinSubstitution([
             FindPackageShare("nano_atom_navigation"),
-            'config/waypoint_follower.yaml'
+            'config/goal/waypoint_follower.yaml'
         ]),
         allow_substs=True,
     )
@@ -42,14 +42,14 @@ def generate_launch_description():
     route_config = ParameterFile(
         PathJoinSubstitution([
             FindPackageShare("nano_atom_navigation"),
-            'config/route_server.yaml'
+            'config/goal/route_server.yaml'
         ]),
         allow_substs=True,
     )
 
     route_graph_filepath = PathJoinSubstitution([
         FindPackageShare('nano_atom_navigation'),
-        'config/graph/demo_map_graph.geojson'
+        'config/goal/graph/demo_map_graph.geojson'
     ])
 
     waypoint_follower = Node(

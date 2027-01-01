@@ -1,0 +1,14 @@
+/**:
+  motion_primitives:
+    ros__parameters:
+      update_rate: 20.0
+      min_linear_speed: 0.04
+      max_linear_speed: 0.17
+      min_angular_speed: 0.5
+      max_angular_speed: 3.4
+      xy_goal_tolerance: 0.005
+      yaw_goal_tolerance: 0.05
+      pid:
+        kp: 0.8
+        ki: 0.1
+        kd: 0.0

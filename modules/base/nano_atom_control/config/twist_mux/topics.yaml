@@ -13,8 +13,12 @@
           topic: pad_teleop/cmd_vel
           timeout: 0.5
           priority: 100
-        navigation:
-          topic: navigation/cmd_vel
+        navigation_maneuver:
+          topic: navigation/maneuver/cmd_vel
+          timeout: 0.5
+          priority: 31
+        navigation_goal:
+          topic: navigation/goal/cmd_vel
           timeout: 0.5
           priority: 30
         motion:

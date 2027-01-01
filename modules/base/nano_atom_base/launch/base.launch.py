@@ -15,13 +15,14 @@
 #
 # Author: Robert Vasquez Zavaleta
 
-from launch import LaunchDescription
+from launch import LaunchDescription, Substitution
 from launch.substitutions import EnvironmentVariable, LaunchConfiguration, PathJoinSubstitution, PythonExpression
 from launch_ros.substitutions import FindPackageShare
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch_ros.actions import PushRosNamespace
 from launch.actions import GroupAction
+from launch_ros.parameter_descriptions import ParameterFile
 from launch.conditions import IfCondition
 
 def generate_launch_description():
@@ -47,6 +48,39 @@ def generate_launch_description():
                 default_value="nano_atom_std.urdf.xacro"
             ),
             description="URDF of the robot"
+        )
+    )
+
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "kinematics",
+            default_value=EnvironmentVariable(
+                "ROBOT_BASE_KINEMATICS",
+                default_value="diff"
+            ),
+            description="Kinematics type"
+        )
+    )
+
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "linear_scale",
+            default_value=EnvironmentVariable(
+                "ROBOT_BASE_LINEAR_SCALE",
+                default_value="1.18"
+            ),
+            description="Linear velocity scaling factor"
+        )
+    )
+
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "angular_scale",
+            default_value=EnvironmentVariable(
+                "ROBOT_BASE_ANGULAR_SCALE",
+                default_value="1.18"
+            ),
+            description="Angular velocity scaling factor"
         )
     )
 
@@ -173,6 +207,9 @@ def generate_launch_description():
 
     robot_id = LaunchConfiguration("robot_id")
     robot_xacro = LaunchConfiguration("robot_xacro")
+    kinematics = LaunchConfiguration("kinematics")
+    linear_scale = LaunchConfiguration("linear_scale")
+    angular_scale = LaunchConfiguration("angular_scale")
     use_sim = LaunchConfiguration("use_sim")
     headless_sim = LaunchConfiguration("headless_sim")
     world_sim = LaunchConfiguration("world_sim")
@@ -188,12 +225,19 @@ def generate_launch_description():
     robot_prefix = PythonExpression(["'", robot_id, "/'"])
 
     # Set the controllers configuration for ros2_controller
-    # use_sim = false -> Controller package  -> node -> Load config in controller_manager
-    # use_sim = true  -> Description package -> urdf -> Load config in gz_ros2_control
-    controller_path = PathJoinSubstitution([
-        FindPackageShare('nano_atom_control'),
-        'config/diff_controller.yaml'
-    ])
+    # use_sim = false -> Controller package  -> node -> Load config in controller_manager node
+    # use_sim = true  -> Description package -> urdf -> Load config in gz_ros2_control plugin
+    # Note: ParamFilePath is a custom adapter defined at the end of this file.
+    controller_path = ParamFilePath(
+        ParameterFile(
+          PathJoinSubstitution([
+              FindPackageShare('nano_atom_control'),
+              'config',
+              [kinematics, '_controller.yaml'],
+          ]),
+        allow_substs=True,
+        )
+    )
 
     # Set the parameters for hardware interface
     # use_sim = false -> Description package -> urdf -> Load config in ros2_control
@@ -291,3 +335,17 @@ def generate_launch_description():
     ])
 
     return LaunchDescription(declared_arguments + [group])
+
+class ParamFilePath(Substitution):
+    """
+    Custom adapter for this launch that exposes the resolved YAML file path
+    from a ParameterFile after applying parameter substitutions.
+    Required by gz_ros2_control, which only accepts a file path.
+    Used for both real and simulated robots for interface consistency.
+    """
+
+    def __init__(self, param_file):
+        self._file = param_file
+
+    def perform(self, context):
+        return str(self._file.evaluate(context))

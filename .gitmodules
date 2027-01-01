@@ -17,3 +17,6 @@
 	path = modules/common/rosmon2
 	url = https://github.com/RoboticArts/rosmon2.git
 	branch = jazzy-devel
+[submodule "modules/navigation/ros2_motion_primitives"]
+	path = modules/navigation/ros2_motion_primitives
+	url = https://github.com/RoboticArts/ros2_motion_primitives.git

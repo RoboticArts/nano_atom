@@ -54,38 +54,54 @@ def generate_launch_description():
 
     declared_arguments.append(
         DeclareLaunchArgument(
-            "run_mission",
+            "run_goal",
             default_value=EnvironmentVariable(
-                "ROBOT_NAVIGATION_RUN_MISSION",
+                "ROBOT_NAVIGATION_RUN_GOAL",
                 default_value="true"
             ),
-            description="Run nav2 mission features"
+            description="Run nav2 for simple goals"
+        )
+    )
+
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "run_maneuver",
+            default_value=EnvironmentVariable(
+                "ROBOT_NAVIGATION_RUN_MANEUVER",
+                default_value="true"
+            ),
+            description="Run maneuver capabilities"
         )
     )
 
     robot_id = LaunchConfiguration("robot_id")
     use_sim = LaunchConfiguration("use_sim")
-    run_mission = LaunchConfiguration("run_mission")
+    run_goal = LaunchConfiguration("run_goal")
+    run_maneuver = LaunchConfiguration("run_maneuver")
 
     robot_prefix = PythonExpression(["'", robot_id, "/'"])
 
-    nav2_task = IncludeLaunchDescription(
+    goal = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             PathJoinSubstitution([
-                 FindPackageShare('nano_atom_navigation'), 'launch/nav2_task.launch.py'
+                 FindPackageShare('nano_atom_navigation'), 
+                 'launch/goal/goal.launch.py'
             ])
         ),
         launch_arguments={
             'robot_id': robot_id,
             'robot_prefix': robot_prefix,
             'use_sim': use_sim,
-        }.items()
+            'run_mission': "false",
+        }.items(),
+        condition=IfCondition(run_goal)
     )
 
-    nav2_mission = IncludeLaunchDescription(
+    maneuver = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             PathJoinSubstitution([
-                 FindPackageShare('nano_atom_navigation'), 'launch/nav2_mission.launch.py'
+                 FindPackageShare('nano_atom_navigation'),
+                 'launch/maneuver/maneuver.launch.py'
             ])
         ),
         launch_arguments={
@@ -93,13 +109,13 @@ def generate_launch_description():
             'robot_prefix': robot_prefix,
             'use_sim': use_sim,
         }.items(),
-        condition=IfCondition(run_mission)
+        condition=IfCondition(run_maneuver)
     )
 
     group = GroupAction([
         PushRosNamespace(LaunchConfiguration('robot_id')),
-        nav2_task,
-        nav2_mission
+        goal,
+        maneuver,
     ])
 
     return LaunchDescription(declared_arguments + [group])
